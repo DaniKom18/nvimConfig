@@ -48,7 +48,7 @@ return {
         return ''
       end
 
-      return table.concat(parts, ' ') .. '%#MiniStatuslineDevinfo#' -- Reset HL
+      return '| ' .. table.concat(parts, ' ') .. '%#MiniStatuslineDevinfo#' -- Reset HL
     end
 
     -- Eigene Statusline-Inhalte
