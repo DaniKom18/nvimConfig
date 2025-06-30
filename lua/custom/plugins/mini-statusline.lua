@@ -4,12 +4,25 @@ return {
   config = function()
     local statusline = require 'mini.statusline'
 
-    -- Git Farben
+    -- ============================================================================
+    -- 🎨 Highlight-Gruppen
+    -- ============================================================================
+
+    -- Git Diff Farben (für die Statusline, nicht SignColumn!)
     vim.api.nvim_set_hl(0, 'MyGitDiffAdd', { fg = '#a6e3a1', bg = '#394163' })
     vim.api.nvim_set_hl(0, 'MyGitDiffChange', { fg = '#f9e2af', bg = '#394163' })
     vim.api.nvim_set_hl(0, 'MyGitDiffDelete', { fg = '#f38ba8', bg = '#394163' })
 
-    -- Diagnostic Farben & Zeichen
+    -- Diagnostic Farben (für Statusline + Zeichen)
+    vim.api.nvim_set_hl(0, 'DiagnosticError', { fg = '#f38ba8', bg = '#394163' })
+    vim.api.nvim_set_hl(0, 'DiagnosticWarn', { fg = '#f9e2af', bg = '#394163' })
+    vim.api.nvim_set_hl(0, 'DiagnosticInfo', { fg = '#89dceb', bg = '#394163' })
+    vim.api.nvim_set_hl(0, 'DiagnosticHint', { fg = '#f9e2af', bg = '#394163' })
+
+    -- ============================================================================
+    -- 🔧 Konfiguration: Zeichen für Diagnostics (mit Farb-Highlight)
+    -- ============================================================================
+
     local my_signs = {
       ERROR = '%#DiagnosticError#%#MiniStatuslineDevinfo#',
       WARN = '%#DiagnosticWarn#%#MiniStatuslineDevinfo#',
@@ -17,11 +30,13 @@ return {
       HINT = '%#DiagnosticHint#%#MiniStatuslineDevinfo#',
     }
 
-    vim.api.nvim_set_hl(0, 'DiagnosticError', { fg = '#f38ba8', bg = '#394163' })
-    vim.api.nvim_set_hl(0, 'DiagnosticWarn', { fg = '#f9e2af', bg = '#394163' })
-    vim.api.nvim_set_hl(0, 'DiagnosticInfo', { fg = '#89dceb', bg = '#394163' })
-    vim.api.nvim_set_hl(0, 'DiagnosticHint', { fg = '#f9e2af', bg = '#394163' })
+    -- ============================================================================
+    -- 🔁 Hilfsfunktionen
+    -- ============================================================================
 
+    --- Zeigt Git-Diff-Status aus gitsigns.nvim in der Statusline an (z. B. "+3 ~1 -1").
+    --- Nutzt eigene Farbgruppen, damit Zeichen in der Datei selbst nicht betroffen sind.
+    --- Gibt `''` zurück, wenn keine Änderungen vorliegen.
     local function custom_diff()
       local gitsigns = vim.b.gitsigns_status_dict
       if not gitsigns then
