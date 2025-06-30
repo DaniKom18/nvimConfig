@@ -165,6 +165,10 @@ vim.opt.scrolloff = 10
 -- [[ Basic Keymaps ]]
 --  See `:help vim.keymap.set()`
 
+-- Set ctrl_d and ctrl_u to 10 Jumps an not half screen
+vim.keymap.set('n', '<C-d>', '10<C-d>', { noremap = true, silent = true })
+vim.keymap.set('n', '<C-u>', '10<C-u>', { noremap = true, silent = true })
+
 -- Clear highlights on search when pressing <Esc> in normal mode
 --  See `:help hlsearch`
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
