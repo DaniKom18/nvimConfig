@@ -53,7 +53,7 @@ return {
         table.insert(parts, '%#MyGitDiffAdd#+' .. added)
       end
       if changed > 0 then
-        table.insert(parts, '%#MyGitDiffChange#~' .. changed)
+        table.insert(parts, '%#MyGitDiffChange#' .. changed)
       end
       if removed > 0 then
         table.insert(parts, '%#MyGitDiffDelete#-' .. removed)
@@ -93,7 +93,7 @@ return {
     end
 
     statusline.setup {
-      use_icons = true,
+      use_icons = vim.g.have_nerd_font,
       content = {
         active = my_active_content,
       },
