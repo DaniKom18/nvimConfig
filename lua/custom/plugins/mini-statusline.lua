@@ -7,17 +7,22 @@ return {
     -- ============================================================================
     -- 🎨 Highlight-Gruppen
     -- ============================================================================
+    local palette = require 'rose-pine.palette'
 
     -- Git Diff Farben (für die Statusline, nicht SignColumn!)
-    vim.api.nvim_set_hl(0, 'MyGitDiffAdd', { fg = '#a6e3a1', bg = '#394163' })
-    vim.api.nvim_set_hl(0, 'MyGitDiffChange', { fg = '#f9e2af', bg = '#394163' })
-    vim.api.nvim_set_hl(0, 'MyGitDiffDelete', { fg = '#f38ba8', bg = '#394163' })
+    vim.api.nvim_set_hl(0, 'MyGitDiffAdd', { fg = '#a6e3a1', bg = palette.overlay })
+    vim.api.nvim_set_hl(0, 'MyGitDiffChange', { fg = '#f9e2af', bg = palette.overlay })
+    vim.api.nvim_set_hl(0, 'MyGitDiffDelete', { fg = '#f38ba8', bg = palette.overlay })
 
     -- Diagnostic Farben (für Statusline + Zeichen)
-    vim.api.nvim_set_hl(0, 'DiagnosticError', { fg = '#f38ba8', bg = '#394163' })
-    vim.api.nvim_set_hl(0, 'DiagnosticWarn', { fg = '#f9e2af', bg = '#394163' })
-    vim.api.nvim_set_hl(0, 'DiagnosticInfo', { fg = '#89dceb', bg = '#394163' })
-    vim.api.nvim_set_hl(0, 'DiagnosticHint', { fg = '#f9e2af', bg = '#394163' })
+    vim.api.nvim_set_hl(0, 'DiagnosticError', { fg = '#f38ba8', bg = palette.overlay })
+    vim.api.nvim_set_hl(0, 'DiagnosticWarn', { fg = '#f9e2af', bg = palette.overlay })
+    vim.api.nvim_set_hl(0, 'DiagnosticInfo', { fg = '#89dceb', bg = palette.overlay })
+    vim.api.nvim_set_hl(0, 'DiagnosticHint', { fg = '#f9e2af', bg = palette.overlay })
+
+    vim.api.nvim_set_hl(0, 'MiniStatuslineDevinfo', { fg = palette.iris, bg = palette.overlay })
+    vim.api.nvim_set_hl(0, 'MiniStatuslineFilename', { fg = palette.iris, bg = palette.overlay })
+    vim.api.nvim_set_hl(0, 'MiniStatuslineFileinfo', { fg = palette.iris, bg = palette.overlay })
 
     -- ============================================================================
     -- 🔧 Konfiguration: Zeichen für Diagnostics (mit Farb-Highlight)
